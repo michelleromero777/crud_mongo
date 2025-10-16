@@ -6,7 +6,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *   http://www.apache.org/licenses/LICENSE-2.0
+ *   https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -24,14 +24,24 @@ use function sprintf;
 class CorruptFileException extends RuntimeException
 {
     /**
+     * Thrown when a chunk doesn't contain valid data.
+     *
+     * @internal
+     */
+    public static function invalidChunkData(int $chunkIndex): self
+    {
+        return new self(sprintf('Invalid data found for index "%d"', $chunkIndex));
+    }
+
+    /**
      * Thrown when a chunk is not found for an expected index.
      *
      * @param integer $expectedIndex Expected index number
-     * @return self
+     * @internal
      */
-    public static function missingChunk($expectedIndex)
+    public static function missingChunk(int $expectedIndex): self
     {
-        return new static(sprintf('Chunk not found for index "%d"', $expectedIndex));
+        return new self(sprintf('Chunk not found for index "%d"', $expectedIndex));
     }
 
     /**
@@ -39,11 +49,11 @@ class CorruptFileException extends RuntimeException
      *
      * @param integer $index         Actual index number (i.e. "n" field)
      * @param integer $expectedIndex Expected index number
-     * @return self
+     * @internal
      */
-    public static function unexpectedIndex($index, $expectedIndex)
+    public static function unexpectedIndex(int $index, int $expectedIndex): self
     {
-        return new static(sprintf('Expected chunk to have index "%d" but found "%d"', $expectedIndex, $index));
+        return new self(sprintf('Expected chunk to have index "%d" but found "%d"', $expectedIndex, $index));
     }
 
     /**
@@ -51,10 +61,10 @@ class CorruptFileException extends RuntimeException
      *
      * @param integer $size         Actual size (i.e. "data" field length)
      * @param integer $expectedSize Expected size
-     * @return self
+     * @internal
      */
-    public static function unexpectedSize($size, $expectedSize)
+    public static function unexpectedSize(int $size, int $expectedSize): self
     {
-        return new static(sprintf('Expected chunk to have size "%d" but found "%d"', $expectedSize, $size));
+        return new self(sprintf('Expected chunk to have size "%d" but found "%d"', $expectedSize, $size));
     }
 }

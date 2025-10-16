@@ -1,23 +1,28 @@
 <?php session_start();
 
-    include "../clases/Conexion.php";
-    include "../clases/Crud.php";
+include "../clases/Conexion.php";
+include "../clases/Crud.php";
 
-    $Crud = new Crud();
+$Crud = new Crud();
 
-    $datos = array(
-        "paterno" => $_POST['paterno'],
-        "materno" => $_POST['materno'],
-        "nombre" => $_POST['nombre'],
-        "fecha_nacimiento" => $_POST['fechaNacimiento']
-    );
+$datos = array(
+    "mascota" => $_POST['mascota'],
+    "edad" => $_POST['edad'],
+    "especie" => $_POST['especie'],
+    "raza" => $_POST['raza'],
+    "nombre_dueño" => $_POST['nombreDueño']
+);
 
-    $respuesta = $Crud->insertarDatos($datos);
+$respuesta = $Crud->insertarDatos($datos);
 
-    if ($respuesta->getInsertedId() > 0) {
-        $_SESSION['mensaje_crud'] = 'insert';
-        header("location:../index.php"); 
-    } else {
-        print_r($respuesta);
-    }
+// Con este código, atrapamos el error sin que el programa se rompa
+if (is_object($respuesta)) { 
+    // Si es un objeto, todo salió bien
+    $_SESSION['mensaje_crud'] = 'insert';
+    header("location:../index.php");
+} else {
+    // Si NO es un objeto, es el mensaje de error. Lo mostramos en pantalla.
+    echo "El programa falló por esta razón: <br>";
+    print_r($respuesta);
+}
 ?>

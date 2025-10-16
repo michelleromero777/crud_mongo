@@ -10,14 +10,21 @@
 						</a>
 						<h2>Agregar nuevo registro</h2>
 						<form action="./procesos/insertar.php" method="post">
-							<label for="paterno">Apellido paterno</label>
-							<input type="text" class="form-control" id="paterno" name="paterno" required>
-							<label for="materno">Apellido materno</label>
-							<input type="text" class="form-control" id="materno" name="materno">
-							<label for="nombre">Nombre</label>
-							<input type="text" class="form-control" id="nombre" name="nombre" required>
-							<label for="fechaNacimiento">Fecha de nacimiento</label>
-							<input type="date" name="fechaNacimiento" id="fechaNacimiento" class="form-control" required>
+							<label for="mascota">Nombre mascota</label>
+							<input type="text" class="form-control" id="mascota" name="mascota" required>
+
+							<label for="edad">Edad</label>
+							<input type="text" class="form-control" id="edad" name="edad">
+
+							<label for="especie">Especie</label>
+							<input type="text" class="form-control" id="especie" name="especie" required>
+
+							<label for="raza">Raza</label>
+							<input type="text" name="raza" id="raza" class="form-control" required>
+
+							<label for="nombreDueño">Nombre del dueño</label>
+							<input type="text" name="nombreDueño" id="nombreDueño" class="form-control" required>
+							
 							<button class="btn btn-primary mt-3">
 								<i class="fa-solid fa-floppy-disk"></i> Agregar
 							</button>

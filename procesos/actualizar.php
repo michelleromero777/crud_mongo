@@ -5,11 +5,12 @@
     $Crud = new Crud();
 
     $id = $_POST['id'];
-    $datos = array(
-        "paterno" => $_POST['paterno'],
-        "materno" => $_POST['materno'],
-        "nombre" => $_POST['nombre'],
-        "fecha_nacimiento" => $_POST['fechaNacimiento']
+    $datos = array( // izquierda campo a llamar de la base -- nombre de los campos 
+        "mascota" => $_POST['mascota'],
+        "edad" => $_POST['edad'],
+        "especie" => $_POST['especie'],
+        "raza" => $_POST['raza'],
+        "nombre_dueño" => $_POST['nombre_dueño']
     );
 
     $respuesta = $Crud->actualizar($id, $datos);

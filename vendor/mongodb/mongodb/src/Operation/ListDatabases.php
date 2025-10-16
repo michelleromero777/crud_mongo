@@ -6,7 +6,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *   http://www.apache.org/licenses/LICENSE-2.0
+ *   https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -17,25 +17,25 @@
 
 namespace MongoDB\Operation;
 
+use ArrayIterator;
+use Iterator;
 use MongoDB\Command\ListDatabases as ListDatabasesCommand;
 use MongoDB\Driver\Exception\RuntimeException as DriverRuntimeException;
 use MongoDB\Driver\Server;
 use MongoDB\Exception\InvalidArgumentException;
 use MongoDB\Exception\UnexpectedValueException;
-use MongoDB\Model\DatabaseInfoIterator;
-use MongoDB\Model\DatabaseInfoLegacyIterator;
+use MongoDB\Model\CallbackIterator;
+use MongoDB\Model\DatabaseInfo;
 
 /**
  * Operation for the ListDatabases command.
  *
- * @api
  * @see \MongoDB\Client::listDatabases()
- * @see http://docs.mongodb.org/manual/reference/command/ListDatabases/
+ * @see https://mongodb.com/docs/manual/reference/command/listDatabases/#mongodb-dbcommand-dbcmd.listDatabases`
  */
-class ListDatabases implements Executable
+final class ListDatabases
 {
-    /** @var ListDatabasesCommand */
-    private $listDatabases;
+    private ListDatabasesCommand $listDatabases;
 
     /**
      * Constructs a listDatabases command.
@@ -47,16 +47,16 @@ class ListDatabases implements Executable
      *
      *    For servers < 4.0.5, this option is ignored.
      *
-     *  * filter (document): Query by which to filter databases.
+     *  * comment (mixed): BSON value to attach as a comment to this command.
      *
-     *    For servers < 3.6, this option is ignored.
+     *    This is not supported for servers versions < 4.4.
+     *
+     *  * filter (document): Query by which to filter databases.
      *
      *  * maxTimeMS (integer): The maximum amount of time to allow the query to
      *    run.
      *
      *  * session (MongoDB\Driver\Session): Client session.
-     *
-     *    Sessions are not supported for server versions < 3.6.
      *
      * @param array $options Command options
      * @throws InvalidArgumentException for parameter/option parsing errors
@@ -69,14 +69,18 @@ class ListDatabases implements Executable
     /**
      * Execute the operation.
      *
-     * @see Executable::execute()
-     * @param Server $server
-     * @return DatabaseInfoIterator
+     * @return Iterator<int, DatabaseInfo>
      * @throws UnexpectedValueException if the command response was malformed
      * @throws DriverRuntimeException for other driver errors (e.g. connection errors)
      */
-    public function execute(Server $server)
+    public function execute(Server $server): Iterator
     {
-        return new DatabaseInfoLegacyIterator($this->listDatabases->execute($server));
+        /** @var list<array> $databases */
+        $databases = $this->listDatabases->execute($server);
+
+        return new CallbackIterator(
+            new ArrayIterator($databases),
+            fn (array $databaseInfo): DatabaseInfo => new DatabaseInfo($databaseInfo),
+        );
     }
 }
